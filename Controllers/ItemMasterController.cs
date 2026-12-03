@@ -9,7 +9,7 @@ using static TireInventory.Helpers.CommonFunctions;
 
 namespace TireInventory.Controllers
 {
-    //[Authorize(AuthenticationSchemes = JwtBearerDefaults.AuthenticationScheme)]
+    [Authorize(AuthenticationSchemes = JwtBearerDefaults.AuthenticationScheme)]
     [Route("api/[controller]")]
     [ApiController]
     public class ItemMasterController : ControllerBase

@@ -9,7 +9,7 @@ using TireInventory.Models;
 
 namespace TireInventory.Controllers
 {
-    //[Authorize(AuthenticationSchemes = JwtBearerDefaults.AuthenticationScheme, Roles = "Admin")]
+    [Authorize(AuthenticationSchemes = JwtBearerDefaults.AuthenticationScheme)]
     [Route("api/[controller]")]
     [ApiController]
     public class ApplicationUserController : ControllerBase
@@ -29,6 +29,7 @@ namespace TireInventory.Controllers
         }
 
         // GET: api/ApplicationUser/roles
+        [Authorize(Roles = "Admin")]
         [HttpGet("roles")]
         public async Task<ActionResult<IEnumerable<string>>> GetRoles()
         {
@@ -67,7 +68,8 @@ namespace TireInventory.Controllers
         //}
 
         // GET: api/ApplicationUser
-        [HttpGet]
+        [Authorize(Roles = "Admin")]
+        [HttpGet]       
         public async Task<ActionResult<IEnumerable<IdentityUserDto>>> GetUsers()
         {
             // 1. Fetch all users from the Identity database
@@ -177,6 +179,7 @@ namespace TireInventory.Controllers
         }
 
         // GET: api/getbyusername/{username}
+        [Authorize(Roles = "Admin")]
         [HttpGet("getbyusername/{username}")]
         public async Task<ActionResult<IdentityUserDto>> GetByUserName(string username)
         {
@@ -208,6 +211,7 @@ namespace TireInventory.Controllers
 
 
         // POST: api/ApplicationUser
+        [Authorize(Roles = "Admin")]
         [HttpPost]
         public async Task<ActionResult<IdentityUserDto>> CreateUser(CreateUserDto dto)
         {
@@ -268,6 +272,7 @@ namespace TireInventory.Controllers
         }
 
         // PUT: api/ApplicationUser/{id}
+        [Authorize(Roles = "Admin")]
         [HttpPut("{id}")]
         public async Task<IActionResult> UpdateUser(string id, UpdateUserDto dto)
         {
@@ -332,6 +337,7 @@ namespace TireInventory.Controllers
         }
 
         // DELETE: api/ApplicationUser/{id}
+        [Authorize(Roles = "Admin")]
         [HttpDelete("{id}")]
         public async Task<IActionResult> DeleteUser(string id)
         {

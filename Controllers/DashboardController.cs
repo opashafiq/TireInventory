@@ -1,4 +1,6 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
 using TireInventory.Models;
 using TireInventory.Services;
 
@@ -13,7 +15,7 @@ namespace TireInventory.Controllers
     /// </summary>
     
     
-    //[Authorize(AuthenticationSchemes = JwtBearerDefaults.AuthenticationScheme)]
+    [Authorize(AuthenticationSchemes = JwtBearerDefaults.AuthenticationScheme)]
     [ApiController]
     [Route("api/dashboard")]
     // [Authorize]   // <- enable once wired into your auth pipeline
